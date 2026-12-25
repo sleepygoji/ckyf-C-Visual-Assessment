@@ -3,10 +3,20 @@
 #define ENEMY_H_
 
 #include "unit.h"
-
+// 用智能指针是在战场函数里让敌人登场的，在声明与定义里就找每一类的1个就行
 namespace abyss {
-
 // 在这里声明你的敌人类型
+class monster:public Unit{
+    monster(std::string id, std::string name, int hp, int atk);
+    virtual bool IsHero() const override;
+    virtual int Power() const ;
+    virtual void OnTurn(BattleContext& ctx); 
+    virtual int TakeDamage(int damage);
+};
+
+
+
+
 
 }  // namespace abyss
 

@@ -3,39 +3,38 @@
 namespace abyss {
 
 // 在这里实现三个我方单位
-class warrior :public Unit{
-    public:
-        warrior(std::string id, std::string name, int hp, int atk):Unit(std::move(id),std::move(name),hp,atk){};
-         bool IsHero() const override{return true;};
-         int Power() const override{return atk_;};
-         void OnTurn(BattleContext& ctx) override{ (void)ctx; } ;
-         int TakeDamage(int damage) override{
+
+   
+        warrior::warrior(std::string id, std::string name, int hp, int atk):Unit(std::move(id),std::move(name),hp,atk){};
+        bool warrior:: IsHero() const {return true;};
+        int warrior::Power() const {return atk_;};
+        void warrior::OnTurn(BattleContext& ctx) { (void)ctx; } ;
+        int warrior::TakeDamage(int damage) {
             int damage1=damage-2;
             const int actual = std::min(damage1, hp_);
             hp_ -= actual;
             return actual;
          };
-};
-class shield :public Unit{
-    public:
-        shield(std::string id, std::string name, int hp, int atk);
-         bool IsHero() const override{return true;};
-         int Power() const override{return atk_;};
-         void OnTurn(BattleContext& ctx) override{ (void)ctx; } ;
-         int TakeDamage(int damage) override{
+
+
+        shield::shield(std::string id, std::string name, int hp, int atk):Unit(std::move(id),std::move(name),hp,atk){};
+         bool shield:: IsHero() const {return true;};
+         int shield::Power() const {return atk_;};
+         void shield::OnTurn(BattleContext& ctx){ (void)ctx; } ;
+         int shield::TakeDamage(int damage) {
             int damage1=damage-4;
             const int actual = std::min(damage1, hp_);
             hp_ -= actual;
             return actual;
          };
-};
-class cleric :public Unit{
-    public:
-        cleric(std::string id, std::string name, int hp, int atk);
-         bool IsHero() const override{return true;};
-         int Power() const override{return atk_;};
-         void OnTurn(BattleContext& ctx) override{ (void)ctx; } ;
-         int TakeDamage(int damage) override{
+
+
+    
+        cleric::cleric(std::string id, std::string name, int hp, int atk):Unit(std::move(id),std::move(name),hp,atk){};
+         bool cleric::IsHero() const {return true;};
+         int cleric::Power() const {return atk_;};
+         void cleric::OnTurn(BattleContext& ctx) { (void)ctx; } ;
+         int cleric::TakeDamage(int damage){
             const int actual = std::min(damage, hp_);
             hp_ -= actual;
             return actual;
@@ -48,4 +47,4 @@ class cleric :public Unit{
 
 
 
-}  // namespace abyss
+ // namespace abyss

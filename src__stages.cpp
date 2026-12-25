@@ -4,7 +4,11 @@
 // 你要自己设计一种数据结构，把三关的配置表达出来。
 
 namespace abyss {
-
 // 在这里定义三关的配置
+
+
+
+
+
 
 }  // namespace abyss

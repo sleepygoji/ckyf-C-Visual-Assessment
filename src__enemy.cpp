@@ -3,14 +3,14 @@
 namespace abyss {
 
 // 在这里实现所有敌人类型
-class monster:public Unit{
-    monster(std::string id, std::string name, int hp, int atk);
-    virtual bool IsHero() const override{
+
+    monster::monster(std::string id, std::string name, int hp, int atk):Unit(std::move(id),std::move(name),hp,atk){};
+     bool monster::IsHero() const {
         return false;
     };
-    virtual int Power() const{return atk_;} ;
-    virtual void OnTurn(BattleContext& ctx){(void)ctx;}; 
-    virtual int TakeDamage(int damage){const int actual = std::min(damage, hp_);
+    int monster::Power() const{return atk_;} ;
+    void monster::OnTurn(BattleContext& ctx){(void)ctx;}; 
+     int monster::TakeDamage(int damage){const int actual = std::min(damage, hp_);
     hp_ -= actual;
     return actual;
   };
@@ -20,4 +20,4 @@ class monster:public Unit{
 
 
 
-}  // namespace abyss
+ // namespace abyss

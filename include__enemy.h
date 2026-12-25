@@ -7,6 +7,7 @@
 namespace abyss {
 // 在这里声明你的敌人类型
 class monster:public Unit{
+    public:
     monster(std::string id, std::string name, int hp, int atk);
     virtual bool IsHero() const override;
     virtual int Power() const ;

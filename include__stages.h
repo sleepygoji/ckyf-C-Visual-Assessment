@@ -13,11 +13,12 @@ struct enemy_data{
     int hp; 
     int atk;
 } ;
-
-std::vector<std::shared_ptr<enemy_data>> enemy_data1;
-
-
-
+struct stage{
+    std::string name;
+    std::vector<enemy_data> penemy;
+};
+//构造三关函数
+std::vector<stage>Build_thre_stage();
 
 }  // namespace abyss
 

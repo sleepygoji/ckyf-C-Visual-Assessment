@@ -28,7 +28,7 @@ namespace abyss {
             
         std::vector<Unit*> alive;
         for (const auto& u : units) {
-          if (u->Alive() && u->IsHero() == hero_side) {
+          if (u->Alive() && u->IsHero() == hero_side && u->Hp()!=u->MaxHp()) {
             alive.push_back(u.get());
           }
         }

@@ -3,7 +3,7 @@
 namespace abyss {
 
 // 在这里实现所有敌人类型
-
+    //小兵
     monster::monster(std::string id, std::string name, int hp, int atk):Unit(std::move(id),std::move(name),hp,atk){};
      bool monster::IsHero() const {
         return false;
@@ -14,12 +14,17 @@ namespace abyss {
     hp_ -= actual;
     return actual;
   };
+
+
+
+  //内鬼法师
      Abysswitch::Abysswitch(std::string id, std::string name, int hp, int atk):Unit(std::move(id),std::move(name),hp,atk){};
     bool Abysswitch::IsHero() const{
       return false;
     }
     int Abysswitch::Power() const{return atk_;} ;
     void Abysswitch::OnTurn(BattleContext& ctx){
+      
       ctx.SpawnEnemy("SkeletonWarrior","骷髅战士",35,11);
     }
     int Abysswitch::TakeDamage(int damage){const int actual = std::min(damage, hp_);
@@ -31,6 +36,24 @@ namespace abyss {
 
 
 
+// 减伤战士
+    BoneArmorGuard::BoneArmorGuard(std::string id, std::string name, int hp, int atk):Unit(std::move(id),std::move(name),hp,atk){};
+    bool BoneArmorGuard::IsHero() const{
+      return false;
+    }
+    int BoneArmorGuard::Power() const{return atk_;} ;
+    void BoneArmorGuard::OnTurn(BattleContext& ctx){(void)ctx;}
+    int BoneArmorGuard::TakeDamage(int damage){
+    int damage1=damage*7;
+    if(damage1%10>=5){
+      damage1=damage1/10+1;
+    }
+    else{
+      damage1=damage1/10;
+    }
+    const int actual = std::min(damage1, hp_);
+    hp_ -= actual;
+    return actual;}
 
 
 };

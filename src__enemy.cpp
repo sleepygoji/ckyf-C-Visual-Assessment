@@ -14,6 +14,7 @@ namespace abyss {
     hp_ -= actual;
     return actual;
   };
+  
 };
 
 

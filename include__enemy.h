@@ -13,6 +13,7 @@ class monster:public Unit{
     virtual int Power() const ;
     virtual void OnTurn(BattleContext& ctx); 
     virtual int TakeDamage(int damage);
+    
 };
 
 

@@ -43,8 +43,8 @@ add_library(legion_core STATIC
 add_executable(legion src/main.cpp)
 
 target_include_directories(legion_core PUBLIC include)
-target_link_directories(legion PRIVATE legion_core)
 
+target_link_libraries(legion PRIVATE legion_core)
 # >>> 在这里写 CMake 配置 <<<
 
 if(TARGET legion)

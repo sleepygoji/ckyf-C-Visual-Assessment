@@ -10,7 +10,7 @@ namespace abyss {
         int warrior::Power() const {return atk_;};
         void warrior::OnTurn(BattleContext& ctx) { (void)ctx; } ;
         int warrior::TakeDamage(int damage) {
-            int damage1=damage-2;
+            int damage1=std::max(0,damage-2);
             const int actual = std::min(damage1, hp_);
             hp_ -= actual;
             return actual;
@@ -21,8 +21,8 @@ namespace abyss {
          bool shield:: IsHero() const {return true;};
          int shield::Power() const {return atk_;};
          void shield::OnTurn(BattleContext& ctx){ (void)ctx; } ;
-         int shield::TakeDamage(int damage) {
-            int damage1=damage-4;
+         int shield::TakeDamage(int damage) {         
+            int damage1=std::max(0,damage-4);
             const int actual = std::min(damage1, hp_);
             hp_ -= actual;
             return actual;

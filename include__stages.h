@@ -12,6 +12,7 @@ struct enemy_data{
     std::string name;
     int hp; 
     int atk;
+    int type;
 } ;
 struct stage{
     std::string name;

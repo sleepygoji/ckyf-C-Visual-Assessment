@@ -15,7 +15,15 @@ class monster:public Unit{
     virtual int TakeDamage(int damage);
     
 };
+class Abysswitch:public Unit{
+    public:
+    Abysswitch(std::string id, std::string name, int hp, int atk);
+    virtual int Power() const ;
+    virtual int Power() const ;
+    virtual void OnTurn(BattleContext& ctx); 
+    virtual int TakeDamage(int damage);
 
+};
 
 
 

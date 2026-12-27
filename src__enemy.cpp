@@ -14,9 +14,27 @@ namespace abyss {
     hp_ -= actual;
     return actual;
   };
-  
-};
+     Abysswitch::Abysswitch(std::string id, std::string name, int hp, int atk):Unit(std::move(id),std::move(name),hp,atk){};
+    bool Abysswitch::IsHero() const{
+      return false;
+    }
+    int Abysswitch::Power() const{return atk_;} ;
+    void Abysswitch::OnTurn(BattleContext& ctx){
+      ctx.SpawnEnemy("SkeletonWarrior","骷髅战士",35,11);
+    }
+    int Abysswitch::TakeDamage(int damage){const int actual = std::min(damage, hp_);
+    hp_ -= actual;
+    return actual;
+    };
 
+
+
+
+
+
+
+};
+   
 
 
 

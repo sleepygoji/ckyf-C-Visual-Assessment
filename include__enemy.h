@@ -18,7 +18,7 @@ class monster:public Unit{
 class Abysswitch:public Unit{
     public:
     Abysswitch(std::string id, std::string name, int hp, int atk);
-    virtual int Power() const ;
+    virtual bool IsHero() const override;
     virtual int Power() const ;
     virtual void OnTurn(BattleContext& ctx); 
     virtual int TakeDamage(int damage);

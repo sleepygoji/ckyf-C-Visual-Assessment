@@ -39,7 +39,19 @@ namespace abyss {
             [](const Unit* a, const Unit* b) { return a->Hp() < b->Hp(); });  // 就是按照函数规定写表达式
         return *it;
       }         
-    
+    Unit*manager::FindHurtMost(bool hero_side){
+        std::vector<Unit*> alive;
+        for (const auto& u : units) {
+          if (u->Alive() && u->IsHero() == hero_side && u->Id() != "cleric") {
+            alive.push_back(u.get());
+          }
+        }
+        if (alive.empty()) return nullptr;
+        else{const auto it = std::max_element(
+            alive.begin(), alive.end(),
+            [](const Unit* a, const Unit* b) { return a->MaxHp() - a->Hp() < b->MaxHp() - b->Hp(); });
+            return *it;}
+    }
 
 
 

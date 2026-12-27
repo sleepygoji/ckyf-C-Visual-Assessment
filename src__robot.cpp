@@ -34,14 +34,16 @@ namespace abyss {
          bool cleric::IsHero() const {return true;};
          int cleric::Power() const {return atk_;};
          void cleric::OnTurn(BattleContext& ctx) { (void)ctx; } ;
-         int cleric::TakeDamage(int damage){
+         int cleric::TakeDamage(int damage){  //奶妈就不打人了，进行治疗
             const int actual = std::min(damage, hp_);
-            hp_ -= actual;
+           hp_ -= actual;
             return actual;
-         };
+         
+
+
 };
 
-
+}
 
 
 

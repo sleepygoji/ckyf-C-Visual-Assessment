@@ -21,6 +21,7 @@ public:
     Unit* FindUnit(const std::string& unit_id); //cha
     void RemoveDead();
     Unit*Findweakest(bool hero_side);
+    Unit*FindHurtMost(bool hero_side);
 };
 
 

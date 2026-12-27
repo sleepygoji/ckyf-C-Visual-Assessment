@@ -10,7 +10,7 @@ namespace abyss {
     };
     int monster::Power() const{return atk_;} ;
     void monster::OnTurn(BattleContext& ctx){(void)ctx;}; 
-     int monster::TakeDamage(int damage){const int actual = std::min(damage, hp_);
+    int monster::TakeDamage(int damage){const int actual = std::min(damage, hp_);
     hp_ -= actual;
     return actual;
   };

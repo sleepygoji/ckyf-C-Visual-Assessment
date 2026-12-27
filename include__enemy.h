@@ -34,6 +34,14 @@ class BoneArmorGuard:public Unit{
     virtual int TakeDamage(int damage);
 
 };
+class Dragon:public Unit{
+    public:
+    Dragon(std::string id, std::string name, int hp, int atk);
+    virtual bool IsHero() const override;
+    virtual int Power() const ;
+    virtual void OnTurn(BattleContext& ctx); 
+    virtual int TakeDamage(int damage);
+};
 
 
 }  // namespace abyss

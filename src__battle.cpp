@@ -19,6 +19,7 @@ namespace abyss {
 // 继承抽象类，自己实现
 class RealBattle : public BattleContext {  // 战场具体执行什么
   public:
+  int turn = 0;
   void SpawnEnemy  (const std::string& id, const std::string& name,
                           int hp, int atk) override{
                             // 用annou...来登场
@@ -64,6 +65,13 @@ class RealBattle : public BattleContext {  // 战场具体执行什么
       switch(e.type){
         case 1:
         m = std::make_shared<monster>(e.id, e.name, e.hp, e.atk);  //解释我的疑惑，用循环来初始化，所以需要stages,让s分别等于std::vector<stage>Build_thre_stage()的1，2，3
+        break;
+        case 2:
+        m = std::make_shared<Abysswitch>(e.id, e.name, e.hp, e.atk); 
+        break;
+        case 3:
+        m = std::make_shared<BoneArmorGuard>(e.id, e.name, e.hp, e.atk); 
+        break;
         // 初始化敌人的时候，用自己写的继承类来，在管理类存的时候用units
       }
       m->Announce();
@@ -71,6 +79,7 @@ class RealBattle : public BattleContext {  // 战场具体执行什么
     }}
     bool xunhuan() {
       while(true){
+        turn++;
         auto good =  AliveOf(true);                                                 //指针容器，活着
         auto bad = AliveOf(false);                                                  //指针容器，活着
         if (good.empty()) return false;
@@ -102,6 +111,18 @@ class RealBattle : public BattleContext {  // 战场具体执行什么
         if (!b->Alive()) continue;
          // 在类里面调用的话，就用*this
         else{
+          if(b->Id()=="mage"){
+            if(turn%3==0 && this->AliveOf(false).size() < 5){   //判断大小是不是对的
+              b->OnTurn(*this);
+            }
+            auto healtarget=army.Findweakest(true);
+            if(healtarget!=nullptr){
+               healtarget->Heal(14);
+            }
+            
+          }
+         else{b->OnTurn(*this); }
+        
         auto heroes = AliveOf(true); 
         auto it = std::find_if(
         heroes.begin(),
@@ -121,10 +142,13 @@ class RealBattle : public BattleContext {  // 战场具体执行什么
         Attack(b->Id(), target->Id(), actual);  
         if(!target->Alive()){
             Die(target->Id());
-        b->OnTurn(*this); 
+        
       }
+      
+
       }
       }      
+      
     } 
   }  
  
@@ -134,7 +158,7 @@ class RealBattle : public BattleContext {  // 战场具体执行什么
  // 不要放在类里面
 void RunAllStages(){
     auto stage = Build_thre_stage();
-    for(int i=0;i<1;i++){
+    for(int i=0;i<2;i++){
        StageMark(i+1, stage[i].name);
        RealBattle battle; 
       battle.Setup(stage[i]);

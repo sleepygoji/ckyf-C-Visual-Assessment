@@ -25,7 +25,7 @@ namespace abyss {
     int Abysswitch::Power() const{return atk_;} ;
     void Abysswitch::OnTurn(BattleContext& ctx){
       
-      ctx.SpawnEnemy("SkeletonWarrior","骷髅战士",35,11);
+      ctx.SpawnEnemy("skel1","骷髅战士",35,11);
     }
     int Abysswitch::TakeDamage(int damage){const int actual = std::min(damage, hp_);
     hp_ -= actual;
@@ -44,19 +44,38 @@ namespace abyss {
     int BoneArmorGuard::Power() const{return atk_;} ;
     void BoneArmorGuard::OnTurn(BattleContext& ctx){(void)ctx;}
     int BoneArmorGuard::TakeDamage(int damage){
-    int damage1=damage*7;
-    if(damage1%10>=5){
-      damage1=damage1/10+1;
-    }
-    else{
-      damage1=damage1/10;
-    }
+    int damage1=damage*7/10;
     const int actual = std::min(damage1, hp_);
     hp_ -= actual;
     return actual;}
 
 
-};
+//巨龙
+      Dragon::Dragon(std::string id, std::string name, int hp, int atk):Unit(std::move(id),std::move(name),hp,atk){};
+      bool BoneArmorGuard::IsHero() const{
+      return false;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  };
+
+
+
    
 
 

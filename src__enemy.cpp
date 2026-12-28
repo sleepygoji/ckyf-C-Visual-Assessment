@@ -118,8 +118,17 @@ namespace abyss {
       }
     }
       
-
-
+// 龙灵
+     soul::soul(std::string id, std::string name, int hp, int atk):Unit(std::move(id),std::move(name),hp,atk){};
+     bool soul::IsHero() const {
+        return false;
+    };
+    int soul::Power() const{return atk_;} ;
+    void soul::OnTurn(BattleContext& ctx){(void)ctx;}; 
+    int soul::TakeDamage(int damage){const int actual = std::min(damage, hp_);
+    hp_ -= actual;
+    return actual;
+  };
 
 
 

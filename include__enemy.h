@@ -51,13 +51,9 @@ class soul:public Unit{
     virtual bool IsHero() const override;
     virtual int Power() const ;
     virtual void OnTurn(BattleContext& ctx); 
-    void souldamage(std::vector<Unit*> units){
-        for(const auto &a : units){
-            
-
-
-        }
-    }
+    void souldamage(std::vector<Unit*> units);
+    virtual int TakeDamage(int damage)override;  
+      
 
 
 };

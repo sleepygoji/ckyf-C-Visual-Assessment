@@ -45,6 +45,25 @@ class Dragon:public Unit{
     Unit*FindHpMost();
     private:int turn=0;// 要求在takedamage重载，且传参类型不可变
 };
+class soul:public Unit{
+    public:
+    soul(std::string id, std::string name, int hp, int atk);
+    virtual bool IsHero() const override;
+    virtual int Power() const ;
+    virtual void OnTurn(BattleContext& ctx); 
+    void souldamage(std::vector<Unit*> units){
+        for(const auto &a : units){
+            
+
+
+        }
+    }
+
+
+};
+
+
+
 
 
 }  // namespace abyss

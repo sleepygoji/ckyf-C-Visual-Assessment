@@ -41,7 +41,9 @@ namespace abyss {
     bool BoneArmorGuard::IsHero() const{
       return false;
     }
-    int BoneArmorGuard::Power() const{return atk_;} ;
+    int BoneArmorGuard::Power() const{return atk_;
+    
+    } ;
     void BoneArmorGuard::OnTurn(BattleContext& ctx){(void)ctx;}
     int BoneArmorGuard::TakeDamage(int damage){
     int damage1=damage*7/10;
@@ -56,26 +58,39 @@ namespace abyss {
       return false;
     }
      
-      int Dragon::Power() const{return atk_;} ;
+      int Dragon::Power() const{
+         int pattern=(turn/4)%3;
+         switch(pattern){
+          case 0:{
+            return atk_*7/10;
+          }
+          case 1:{
+            return atk_*3/2;
+          }
+          case 2:{
+            return atk_*1;
+          }
+         }      
+      } ;
       int Dragon::TakeDamage(int damage){
         int actual = damage;
         int pattern=(turn/4)%3;
         switch(pattern){
-          case0:{
+          case 0:{
           int damage1=damage*5/10;
           actual = std::min(damage1, hp_);
           hp_ -= actual;
           
           return actual;
           }
-          case1:
+          case 1:
           {
           actual = std::min(damage, hp_);
            hp_ -= actual;
           
           return actual;
           }
-          case2:
+          case 2:
           {int damage3=damage/10;
           actual = std::min(damage3, hp_);
           hp_ -= actual;

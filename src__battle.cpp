@@ -127,7 +127,7 @@ class RealBattle : public BattleContext {  // 战场具体执行什么
         for(const auto &a:good){
           if (a->Id() == "cleric"){
             // 单独开一个
-            if(!FindPetrify()){
+            if(FindPetrify()){
               PurePetrify(FindPetrify());
               continue;
             }
@@ -189,12 +189,7 @@ class RealBattle : public BattleContext {  // 战场具体执行什么
         Attack(b->Id(), target->Id(), actual);  
         
         
-        
-        
-        
-        
-        
-        
+       
         Petrifynext();
         if(!target->Alive()){
             Die(target->Id());
@@ -220,7 +215,7 @@ class RealBattle : public BattleContext {  // 战场具体执行什么
  // 不要放在类里面
 void RunAllStages(){
     auto stage = Build_thre_stage();
-    for(int i=0;i<2;i++){
+    for(int i=0;i<3;i++){
        StageMark(i+1, stage[i].name);
        RealBattle battle; 
       battle.Setup(stage[i]);

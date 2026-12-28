@@ -55,42 +55,62 @@ namespace abyss {
       bool Dragon::IsHero() const{
       return false;
     }
+     
       int Dragon::Power() const{return atk_;} ;
       int Dragon::TakeDamage(int damage){
         int actual = damage;
-        int pattern=turn/4;
-        switch(pattern%3){
-          case0:
+        int pattern=(turn/4)%3;
+        switch(pattern){
+          case0:{
           int damage1=damage*5/10;
           actual = std::min(damage1, hp_);
           hp_ -= actual;
-          return actual;
           
+          return actual;
+          }
           case1:
+          {
           actual = std::min(damage, hp_);
            hp_ -= actual;
-          return actual;
           
+          return actual;
+          }
           case2:
-          int damage3=damage/10;
+          {int damage3=damage/10;
           actual = std::min(damage3, hp_);
           hp_ -= actual;
+          
           return actual;
-               
+          }    
         }
-
-
-
-
-      }
-      void Dragon::add_turn(){
-           turn++;
-      };
-      void Dragon::OnTurn(BattleContext& ctx){
         
 
-      }
 
+
+      }
+      
+      void Dragon::OnTurn(BattleContext& ctx){
+         turn++;
+        if(turn%4==0){auto per_target = ctx.AliveOf(true);  //可以用AliveOf
+        if (per_target.empty()) return;
+        else{
+            const auto it = std::max_element(
+            per_target.begin(),per_target.end(),
+            [](const Unit* a, const Unit* b) { return  a->Hp() < b->Hp() ; });
+            
+            ctx.Petrify((*it)->Id(),turn);
+        }
+      }
+    }
+      
+
+
+
+
+
+
+
+      
 
 
 

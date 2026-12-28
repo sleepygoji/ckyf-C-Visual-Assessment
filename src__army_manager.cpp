@@ -52,8 +52,7 @@ namespace abyss {
             [](const Unit* a, const Unit* b) { return a->MaxHp() - a->Hp() < b->MaxHp() - b->Hp(); });
             return *it;}
     }
-
-
+    
 
     
 

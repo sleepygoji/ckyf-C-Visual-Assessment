@@ -44,11 +44,45 @@ class RealBattle : public BattleContext {  // 战场具体执行什么
   void Petrify(const std::string& unit_id, int turns) override{
     auto a =army.FindUnit(unit_id);
     // 先空着    
-
-
-
+    petrified_.push_back(shihua{2,a->Id()});
+  }
+  void Petrifynext(){
+      if(!petrified_.empty()) 
+      {for (auto it = petrified_.begin(); it != petrified_.end(); it++) {
+      --it->restturn;
+      if (it->restturn <= 0) {
+      it = petrified_.erase(it);
+      }
+      }
+    }
+  }
+  void PurePetrify(Unit*p){
+    petrified_.erase(
+    std::remove_if(petrified_.begin(), petrified_.end(),
+        [p](shihua x) { return x.id==p->Id(); }),  //注意捕获
+    petrified_.end()
+    );
 
   }
+  Unit*FindPetrify(){
+        std::vector<Unit*> alive;
+        auto a=AliveOf(true);
+        if(a.empty()) return nullptr; 
+        for (Unit* u : a){
+          for (const auto& p : petrified_) 
+          {
+          if (p.id == u->Id()) return u;
+   
+          }
+        }
+        return nullptr;
+   }
+
+
+
+
+
+
   void Setup(const stage& s) {
     // 初始化战场,s用来造敌人
     auto w = std::make_shared<warrior>("warrior", "卡尔文", 150, 24);  //创建一个，登场一个的形式不符合判题机
@@ -76,6 +110,9 @@ class RealBattle : public BattleContext {  // 战场具体执行什么
         m = std::make_shared<BoneArmorGuard>(e.id, e.name, e.hp, e.atk); 
         break;
         // 初始化敌人的时候，用自己写的继承类来，在管理类存的时候用units
+        case 4:
+        m = std::make_shared<Dragon>(e.id, e.name, e.hp, e.atk);
+        break;
       }
       m->Announce();
       army.add(m);
@@ -90,6 +127,12 @@ class RealBattle : public BattleContext {  // 战场具体执行什么
         for(const auto &a:good){
           if (a->Id() == "cleric"){
             // 单独开一个
+            if(!FindPetrify()){
+              PurePetrify(FindPetrify());
+              continue;
+            }
+
+            else {
             Unit* target = army.FindHurtMost(true);
             if (target != nullptr) {
               int real_heal = std::min(target->MaxHp() - target->Hp(), 15);
@@ -97,6 +140,7 @@ class RealBattle : public BattleContext {  // 战场具体执行什么
               target->Heal(real_heal);
                   }
             }
+          }
           }
           else{
           auto targets=AliveOf(false);
@@ -143,10 +187,19 @@ class RealBattle : public BattleContext {  // 战场具体执行什么
         }
         int actual = target -> TakeDamage(b->Power());
         Attack(b->Id(), target->Id(), actual);  
+        
+        
+        
+        
+        
+        
+        
+        
+        Petrifynext();
         if(!target->Alive()){
             Die(target->Id());
         
-      }
+        }
       
 
       }
@@ -158,10 +211,10 @@ class RealBattle : public BattleContext {  // 战场具体执行什么
   private:
     manager army; // 设出管理类，注意为private
     typedef struct shihua{
-      int restturn=2;
-      std::string& id;
-    }shihua;
-    
+      int restturn;
+      std::string id;
+    }shihua;   // 解决石化回合数要求
+    std::vector<shihua> petrified_;
     
 };
  // 不要放在类里面

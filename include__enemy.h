@@ -42,6 +42,7 @@ class Dragon:public Unit{
     virtual void OnTurn(BattleContext& ctx); 
     virtual int TakeDamage(int damage)override;
     void add_turn();
+    Unit*FindHpMost();
     private:int turn=0;// 要求在takedamage重载，且传参类型不可变
 };
 

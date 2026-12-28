@@ -77,7 +77,11 @@ class RealBattle : public BattleContext {  // 战场具体执行什么
         }
         return nullptr;
    }
+  void souldamage(std::vector<Unit*> units){
+      
 
+
+    }
 
 
 

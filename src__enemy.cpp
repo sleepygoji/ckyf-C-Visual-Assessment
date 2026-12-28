@@ -91,7 +91,7 @@ namespace abyss {
           return actual;
           }
           case 2:
-          {int damage3=damage/10;
+          {int damage3=damage*9/10;
           actual = std::min(damage3, hp_);
           hp_ -= actual;
           
@@ -125,24 +125,13 @@ namespace abyss {
     };
     int soul::Power() const{return atk_;} ;
     void soul::OnTurn(BattleContext& ctx){(void)ctx;}; 
-    int soul::TakeDamage(int damage){const int actual = std::min(damage, hp_);
+    int soul::TakeDamage(int damage)
+    {int damage1=damage*7/10;
+    const int actual = std::min(damage1, hp_);
     hp_ -= actual;
     return actual;
   };
-
-
-
-
-
-      
-
-
-
-
-
-
-
-
+    
 
 
 

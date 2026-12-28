@@ -19,7 +19,7 @@ namespace abyss {
 // 继承抽象类，自己实现
 class RealBattle : public BattleContext {  // 战场具体执行什么
   public:
-  int turn = 0;
+  int allturn = 0;
   void SpawnEnemy  (const std::string& id, const std::string& name,
                           int hp, int atk) override{
                             // 用annou...来登场
@@ -44,6 +44,9 @@ class RealBattle : public BattleContext {  // 战场具体执行什么
   void Petrify(const std::string& unit_id, int turns) override{
     auto a =army.FindUnit(unit_id);
     // 先空着    
+
+
+
 
   }
   void Setup(const stage& s) {
@@ -79,7 +82,7 @@ class RealBattle : public BattleContext {  // 战场具体执行什么
     }}
     bool xunhuan() {
       while(true){
-        turn++;
+        allturn++;
         auto good =  AliveOf(true);                                                 //指针容器，活着
         auto bad = AliveOf(false);                                                  //指针容器，活着
         if (good.empty()) return false;
@@ -112,7 +115,7 @@ class RealBattle : public BattleContext {  // 战场具体执行什么
          // 在类里面调用的话，就用*this
         else{
           if(b->Id()=="mage"){
-            if(turn%3==0 && this->AliveOf(false).size() < 5){   //判断大小是不是对的
+            if(allturn%3==0 && this->AliveOf(false).size() < 5){   //判断大小是不是对的
               b->OnTurn(*this);
             }
             auto healtarget=army.Findweakest(true);
@@ -153,7 +156,13 @@ class RealBattle : public BattleContext {  // 战场具体执行什么
   }  
  
   private:
-    manager army;  // 设出管理类，注意为private
+    manager army; // 设出管理类，注意为private
+    typedef struct shihua{
+      int restturn=2;
+      std::string& id;
+    }shihua;
+    
+    
 };
  // 不要放在类里面
 void RunAllStages(){

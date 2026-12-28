@@ -10,7 +10,7 @@ class monster:public Unit{
     public:
     monster(std::string id, std::string name, int hp, int atk);
     virtual bool IsHero() const override;
-    virtual int Power() const ;
+    virtual int Power() const override;
     virtual void OnTurn(BattleContext& ctx); 
     virtual int TakeDamage(int damage);
     
@@ -40,7 +40,9 @@ class Dragon:public Unit{
     virtual bool IsHero() const override;
     virtual int Power() const ;
     virtual void OnTurn(BattleContext& ctx); 
-    virtual int TakeDamage(int damage);
+    virtual int TakeDamage(int damage)override;
+    void add_turn();
+    private:int turn=0;// 要求在takedamage重载，且传参类型不可变
 };
 
 

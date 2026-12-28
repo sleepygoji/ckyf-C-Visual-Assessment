@@ -52,12 +52,44 @@ namespace abyss {
 
 //巨龙
       Dragon::Dragon(std::string id, std::string name, int hp, int atk):Unit(std::move(id),std::move(name),hp,atk){};
-      bool BoneArmorGuard::IsHero() const{
+      bool Dragon::IsHero() const{
       return false;
     }
+      int Dragon::Power() const{return atk_;} ;
+      int Dragon::TakeDamage(int damage){
+        int actual = damage;
+        int pattern=turn/4;
+        switch(pattern%3){
+          case0:
+          int damage1=damage*5/10;
+          actual = std::min(damage1, hp_);
+          hp_ -= actual;
+          return actual;
+          
+          case1:
+          actual = std::min(damage, hp_);
+           hp_ -= actual;
+          return actual;
+          
+          case2:
+          int damage3=damage/10;
+          actual = std::min(damage3, hp_);
+          hp_ -= actual;
+          return actual;
+               
+        }
 
 
 
+
+      }
+      void Dragon::add_turn(){
+           turn++;
+      };
+      void Dragon::OnTurn(BattleContext& ctx){
+        
+
+      }
 
 
 

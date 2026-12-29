@@ -78,11 +78,21 @@ class RealBattle : public BattleContext {  // 战场具体执行什么
         return nullptr;
    }
   void souldamage(std::vector<Unit*> units){
-      
+     
+        for(const auto &a : units){
+          a->TakeDamage(20);
+        
+      }
 
 
     }
-
+    void fairybless(std::vector<Unit*> units, bool isblessed){
+      if( isblessed){
+         for(const auto &a : units){
+          a->Heal(12);
+        }
+      }
+    };
 
 
 

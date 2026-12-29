@@ -117,7 +117,7 @@ namespace abyss {
         }
       }
     }
-      
+    
 // 龙灵
      soul::soul(std::string id, std::string name, int hp, int atk):Unit(std::move(id),std::move(name),hp,atk){};
      bool soul::IsHero() const {

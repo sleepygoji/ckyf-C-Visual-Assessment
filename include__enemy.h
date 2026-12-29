@@ -13,7 +13,7 @@ class monster:public Unit{
     virtual int Power() const override;
     virtual void OnTurn(BattleContext& ctx); 
     virtual int TakeDamage(int damage);
-    
+   
 };
 class Abysswitch:public Unit{
     public:
@@ -22,7 +22,7 @@ class Abysswitch:public Unit{
     virtual int Power() const ;
     virtual void OnTurn(BattleContext& ctx); 
     virtual int TakeDamage(int damage);
-
+   
 };
 class BoneArmorGuard:public Unit{
 
@@ -32,7 +32,7 @@ class BoneArmorGuard:public Unit{
     virtual int Power() const ;
     virtual void OnTurn(BattleContext& ctx); 
     virtual int TakeDamage(int damage);
-
+   
 };
 class Dragon:public Unit{
     public:
@@ -40,8 +40,9 @@ class Dragon:public Unit{
     virtual bool IsHero() const override;
     virtual int Power() const ;
     virtual void OnTurn(BattleContext& ctx); 
+    
     virtual int TakeDamage(int damage)override;
-    void add_turn();
+   
     Unit*FindHpMost();
     private:int turn=0;// 要求在takedamage重载，且传参类型不可变
 };
@@ -54,9 +55,6 @@ class soul:public Unit{
     virtual int TakeDamage(int damage)override;
     void souldamage(std::vector<Unit*> units);
    
-      
-
-
 };
 
 

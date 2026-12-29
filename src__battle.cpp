@@ -43,16 +43,18 @@ class RealBattle : public BattleContext {  // 战场具体执行什么
   }
   void Petrify(const std::string& unit_id, int turns) override{
     auto a =army.FindUnit(unit_id);
-    // 先空着    
-    petrified_.push_back(shihua{2,a->Id()});
+    // 先空着   
+    if(a==nullptr) return;
+    else{petrified_.push_back(shihua{2,a->Id()});};
   }
   void Petrifynext(){
       if(!petrified_.empty()) 
-      {for (auto it = petrified_.begin(); it != petrified_.end(); it++) {
+      {for (auto it = petrified_.begin(); it != petrified_.end();) {
       --it->restturn;
       if (it->restturn <= 0) {
-      it = petrified_.erase(it);
+      it = petrified_.erase(it);  //注意it会自己向下跳
       }
+      else{it++;}
       }
     }
   }
@@ -80,8 +82,8 @@ class RealBattle : public BattleContext {  // 战场具体执行什么
   void souldamage(std::vector<Unit*> units){
      
         for(const auto &a : units){
-          a->TakeDamage(20);
-        
+          a->Unit::TakeDamage(20);  //直接调用基类
+          Attack("soul", a->Id(),20);
       }
 
 
@@ -93,7 +95,14 @@ class RealBattle : public BattleContext {  // 战场具体执行什么
         }
       }
     };
+    void dragonstage2(Unit* k,RealBattle &r){
+      if(k->Id()=="dragon"&&k->Hp()<=90){
+        k->Heal(k->MaxHp()-k->Hp());
+        auto h=std::make_shared<soul>("soul","龙灵",90,28);
+        r.SpawnEnemyUnit(h);
+      }
 
+    }
 
 
 
@@ -138,7 +147,11 @@ class RealBattle : public BattleContext {  // 战场具体执行什么
         auto bad = AliveOf(false);                                                  //指针容器，活着
         if (good.empty()) return false;
         if (bad.empty()) return true;   // 用empty来检测
+        for (Unit* e : bad) {
+                if (e->Id() == "soul") {fairybless(good,true);break;}
+              }
         for(const auto &a:good){
+          
           if (a->Id() == "cleric"){
             // 单独开一个
             if(FindPetrify()){
@@ -168,10 +181,12 @@ class RealBattle : public BattleContext {  // 战场具体执行什么
           }
         }
       }  
+
       for(const auto &b : bad){
         if (!b->Alive()) continue;
          // 在类里面调用的话，就用*this
         else{
+          
           if(b->Id()=="mage"){
             if(allturn%3==0 && this->AliveOf(false).size() < 5){   //判断大小是不是对的
               b->OnTurn(*this);
@@ -185,6 +200,7 @@ class RealBattle : public BattleContext {  // 战场具体执行什么
          else{b->OnTurn(*this); }
         
         auto heroes = AliveOf(true); 
+        if(heroes.empty()) return false;
         auto it = std::find_if(
         heroes.begin(),
         heroes.end(),
@@ -199,19 +215,25 @@ class RealBattle : public BattleContext {  // 战场具体执行什么
         else{
           target = heroes.front();
         }
-        int actual = target -> TakeDamage(b->Power());
-        Attack(b->Id(), target->Id(), actual);  
-        
-        
-       
-        Petrifynext();
+        if(( b->Id()=="dragon"&&army.FindSoul()==true))
+        {
+
+        }
+        else if(b->Id()=="soul"){
+          souldamage(heroes);
+        }
+        else{int actual = target -> TakeDamage(b->Power());
+        Attack(b->Id(), target->Id(), actual); }       
         if(!target->Alive()){
             Die(target->Id());
         
         }
-      
-
+        
+        if(b->Id()=="dragon"&&std::find_if(bad.begin(),bad.end(),[](Unit* &u){return u->Id()=="soul";})==bad.end()){
+            dragonstage2(b,*this);
+          }
       }
+      Petrifynext();
       }      
       
     } 

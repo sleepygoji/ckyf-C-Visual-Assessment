@@ -22,7 +22,7 @@ public:
     void RemoveDead();
     Unit*Findweakest(bool hero_side);
     Unit*FindHurtMost(bool hero_side);
-    
+    bool FindSoul();
 };
 
 

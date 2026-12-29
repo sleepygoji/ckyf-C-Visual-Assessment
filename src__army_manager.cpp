@@ -52,7 +52,13 @@ namespace abyss {
             [](const Unit* a, const Unit* b) { return a->MaxHp() - a->Hp() < b->MaxHp() - b->Hp(); });
             return *it;}
     }
-    
+    bool manager::FindSoul(){
+        for (const auto& u : units){
+            if(u->Id()=="soul")
+            return true;
+        }
+        return false;
+    }
 
     
 
